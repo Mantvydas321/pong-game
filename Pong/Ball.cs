@@ -20,6 +20,7 @@ public class Ball
 	public double Y { get; set; }
 	private double _vx;
 	private double _vy;
+	public bool _alive;
 
 	protected Color _color;
 	protected Texture2D _texture;
@@ -30,6 +31,12 @@ public class Ball
 	{
 		_screenWidth = screenWidth;
 		_screenHeight = screenHeight;
+
+		Reset();
+	}
+
+	private void Reset()
+	{
 		X = _screenWidth / 2;
 		Y = _screenHeight / 2;
 
@@ -37,7 +44,7 @@ public class Ball
 		_vx = Math.Cos(angle) * Speed;
 		_vy = Math.Sin(angle) * Speed;
 	}
-	public void Update(GameTime gameTime, Paddle leftPaddle, Paddle rightPaddle)
+	public void Update(GameTime gameTime, Paddle leftPaddle, Paddle rightPaddle, ref int scoreP1, ref int scoreP2)
 	{
 		X = _vx + X;
 		Y = _vy + Y;
@@ -48,7 +55,8 @@ public class Ball
 		}
 		if(X + Width > _screenWidth)
 		{
-			_vx = -_vx;
+			Reset();
+			scoreP1++;
 		}
 		if(Y < 0) 
 		{
@@ -56,7 +64,8 @@ public class Ball
 		}
         if (X < 0)
 		{
-			_vx = -_vx;
+			Reset();
+			scoreP2++;
 		}
 
 		if(X < leftPaddle.X + Paddle.Width && Y + Height > leftPaddle.Y && Y < leftPaddle.Y + Paddle.Height && _vx < 0)
@@ -88,7 +97,6 @@ public class Ball
 			_vx = -Math.Cos(angle) * Speed;
 			_vy = -Math.Sin(angle) * Speed;
 		}
-
 
 	}
 	public void LoadContent(GraphicsDevice graphicsDevice)

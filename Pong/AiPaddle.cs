@@ -20,6 +20,5 @@ public class AiPaddle : Paddle
 		{
 			Y = Y + Speed;
 		}
-
 	}
 }

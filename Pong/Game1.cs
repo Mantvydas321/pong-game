@@ -14,7 +14,9 @@ public class Game1 : Game
 	private PlayerPaddle _paddleLeft = new PlayerPaddle();
 	private AiPaddle _paddleRight = new AiPaddle();
 	private Ball _ball = new Ball();
-
+	private int _scoreP1;
+	private int _scoreP2;
+	private SpriteFont font;
 
 	public Game1()
 	{
@@ -35,7 +37,9 @@ public class Game1 : Game
 		_paddleRight.Y = 100;
 
 		_ball.Initilize(_screenWidth, _screenHeight);
-		
+
+		_scoreP1 = 0;
+		_scoreP2 = 0;
 
 		base.Initialize();
 	}
@@ -47,6 +51,8 @@ public class Game1 : Game
 		_paddleRight.LoadContent(GraphicsDevice);
 		_ball.LoadContent(GraphicsDevice);
 
+		font = Content.Load<SpriteFont>("Font");
+
 	}
 
 	protected override void Update(GameTime gameTime)
@@ -56,9 +62,10 @@ public class Game1 : Game
 			Exit();
 		_paddleLeft.Update(gameTime, keyBoardState, _ball);
 		_paddleRight.Update(gameTime, keyBoardState, _ball);
-		_ball.Update(gameTime, _paddleLeft, _paddleRight);
+		_ball.Update(gameTime, _paddleLeft, _paddleRight, ref _scoreP1, ref _scoreP2);
 
 		base.Update(gameTime);
+
 	}
 
 	protected override void Draw(GameTime gameTime)
@@ -68,6 +75,7 @@ public class Game1 : Game
 		_paddleRight.Draw(_spriteBatch);
 		_paddleLeft.Draw(_spriteBatch);
 		_ball.Draw(_spriteBatch);
+		_spriteBatch.DrawString(font, $"{_scoreP1} - {_scoreP2}" , new Vector2(380, 20), Color.Red);
 		_spriteBatch.End();
 
 
